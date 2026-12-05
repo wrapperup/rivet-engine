@@ -521,6 +521,7 @@ load_material_asset :: proc(bytes: []u8, out: rawptr, allocator := context.alloc
 	parsed: Material_JSON
 	parse_err := json.unmarshal(bytes, &parsed, spec = .Bitsquid, allocator = context.allocator)
 	if parse_err != nil {
+		log.warn("Failed to parse material:", parse_err)
 		return false
 	}
 
