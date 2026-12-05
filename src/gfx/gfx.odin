@@ -3371,17 +3371,17 @@ wait_semaphore :: proc(sema_pair: Semaphore_Pair) {
         return
     }
 
-    vk.WaitSemaphores(r_ctx.device, &{
+    vk_check(vk.WaitSemaphores(r_ctx.device, &{
         sType = .SEMAPHORE_WAIT_INFO,
         pSemaphores = &sema,
         pValues = &wait_value,
         semaphoreCount = 1,
-    }, max(u64))
+    }, max(u64)))
 }
 
 get_semaphore_value :: proc(sema: Semaphore) -> u64 {
     value: u64
-    vk.GetSemaphoreCounterValue(r_ctx.device, vk.Semaphore(sema), &value)
+    vk_check(vk.GetSemaphoreCounterValue(r_ctx.device, vk.Semaphore(sema), &value))
 
     return value
 }
