@@ -7,7 +7,7 @@ import vk "vendor:vulkan"
 MAX_RENDER_INSTANCES :: 16_384
 
 @(shader_shared)
-GPURenderInstance :: struct #max_field_align(16) {
+GPURenderInstance :: struct #max_field_align(8) {
 	model_to_world: Mat4x4,
 	vertex_buffer:  gfx.Ptr(Vertex),
 	index_buffer:   gfx.Ptr(u32),

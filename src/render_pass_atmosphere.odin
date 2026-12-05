@@ -20,7 +20,7 @@ default_atmosphere_settings :: proc() -> AtmosphereSettings {
 }
 
 @(shader_shared)
-GPUAtmosphere :: struct #max_field_align(16) {
+GPUAtmosphere :: struct #max_field_align(8) {
 	transmittance:        gfx.Image_Id `Image2D`,
 	multiple_scattering:  gfx.Image_Id `Image2D`,
 	sky_view:             gfx.Image_Id `Image2D`,
@@ -37,26 +37,26 @@ GPUAtmosphere :: struct #max_field_align(16) {
 }
 
 @(shader_shared)
-GPUAtmosphereLutPush :: struct #max_field_align(16) {
+GPUAtmosphereLutPush :: struct #max_field_align(8) {
 	global: gfx.Ptr(GPUGlobalData),
 	output: gfx.Image_Id `RWImage2D`,
 }
 
 @(shader_shared)
-GPUAtmosphereCubePush :: struct #max_field_align(16) {
+GPUAtmosphereCubePush :: struct #max_field_align(8) {
 	global: gfx.Ptr(GPUGlobalData),
 	output: gfx.Image_Id `RWImage2DArray`,
 }
 
 @(shader_shared)
-GPUAtmosphereAerialPush :: struct #max_field_align(16) {
+GPUAtmosphereAerialPush :: struct #max_field_align(8) {
 	global:        gfx.Ptr(GPUGlobalData),
 	scattering:    gfx.Image_Id `RWImage3D`,
 	transmittance: gfx.Image_Id `RWImage3D`,
 }
 
 @(shader_shared)
-GPUAtmosphereDrawPush :: struct #max_field_align(16) {
+GPUAtmosphereDrawPush :: struct #max_field_align(8) {
 	global: gfx.Ptr(GPUGlobalData),
 }
 

@@ -18,7 +18,7 @@ GPUGeometryDebugView :: enum u32 {
 }
 
 @(shader_shared)
-GPUDrawPushConstants :: struct #max_field_align(16) {
+GPUDrawPushConstants :: struct #max_field_align(8) {
 	global_data_buffer: gfx.Ptr(GPUGlobalData),
 	instances:          gfx.Ptr(GPURenderInstance),
 	materials:          gfx.Ptr(GPUMaterial),

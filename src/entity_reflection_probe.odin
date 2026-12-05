@@ -6,7 +6,7 @@ import "gfx"
 import vk "vendor:vulkan"
 
 @(shader_shared)
-GPUReflectionProbe :: struct #max_field_align(16) {
+GPUReflectionProbe :: struct #max_field_align(8) {
 	center:         Vec3,
 	blend_distance: f32,
 	half_extents:   Vec3,

@@ -8,7 +8,7 @@ import vk "vendor:vulkan"
 import "gfx"
 
 @(shader_shared)
-GPUDrawShadowDepthPushConstants :: struct #max_field_align(16) {
+GPUDrawShadowDepthPushConstants :: struct #max_field_align(8) {
 	instances:      gfx.Ptr(GPURenderInstance),
 	global_data:    gfx.Ptr(GPUGlobalData),
 	instance_index: u32,
@@ -16,7 +16,7 @@ GPUDrawShadowDepthPushConstants :: struct #max_field_align(16) {
 }
 
 @(shader_shared)
-GPUCascadeConfig :: struct #max_field_align(16) {
+GPUCascadeConfig :: struct #max_field_align(8) {
 	split_dist:           f32,
 	depth_per_texel:      f32, // One world-space shadow texel expressed in normalized depth.
 	raster_subpixel_size: f32,

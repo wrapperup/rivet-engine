@@ -10,7 +10,7 @@ import "gfx"
 Image_Id :: gfx.Image_Id
 
 @(shader_shared)
-GPUDebugRTPushConstants :: struct #max_field_align(16) {
+GPUDebugRTPushConstants :: struct #max_field_align(8) {
 	global:    gfx.Ptr(GPUGlobalData),
 	instances: gfx.Ptr(GPURenderInstance),
 	materials: gfx.Ptr(GPUMaterial),

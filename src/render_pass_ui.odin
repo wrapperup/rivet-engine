@@ -18,7 +18,7 @@ UI_Mode :: enum u32 {
 }
 
 @(shader_shared)
-UI_Command :: struct #max_field_align(16) {
+UI_Command :: struct #max_field_align(8) {
 	mode:          UI_Mode,
 	pos:           Vec2,
 	angle:         f32,
@@ -34,7 +34,7 @@ UI_Command :: struct #max_field_align(16) {
 }
 
 @(shader_shared)
-UI_Push :: struct #max_field_align(16) {
+UI_Push :: struct #max_field_align(8) {
 	commands:      gfx.Slice(UI_Command),
 	viewport_size: Vec2,
 	sampler:       gfx.Sampler_Id `Sampler`,

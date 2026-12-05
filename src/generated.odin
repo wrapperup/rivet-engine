@@ -6,24 +6,21 @@ package game
 
 // Entity System
 Entity_Kind :: enum {
-    Player,
-    DDGIVolume,
+    Ball,
     PointLight,
     SoundSource,
-    StaticMesh,
+    Player,
+    DDGIVolume,
     ReflectionProbe,
-    Ball,
     Terrain,
+    StaticMesh,
 }
 
 register_entity_subtypes :: proc() {
     {
-        procs: SubtypeProcs(Player)
-        register_entity_subtype(Player, procs)
-    }
-    {
-        procs: SubtypeProcs(DDGIVolume)
-        register_entity_subtype(DDGIVolume, procs)
+        procs: SubtypeProcs(Ball)
+        procs.init = init_ball
+        register_entity_subtype(Ball, procs)
     }
     {
         procs: SubtypeProcs(PointLight)
@@ -36,10 +33,12 @@ register_entity_subtypes :: proc() {
         register_entity_subtype(SoundSource, procs)
     }
     {
-        procs: SubtypeProcs(StaticMesh)
-        procs.init = static_mesh_init
-        procs.destroy = static_mesh_destroy
-        register_entity_subtype(StaticMesh, procs)
+        procs: SubtypeProcs(Player)
+        register_entity_subtype(Player, procs)
+    }
+    {
+        procs: SubtypeProcs(DDGIVolume)
+        register_entity_subtype(DDGIVolume, procs)
     }
     {
         procs: SubtypeProcs(ReflectionProbe)
@@ -48,28 +47,29 @@ register_entity_subtypes :: proc() {
         register_entity_subtype(ReflectionProbe, procs)
     }
     {
-        procs: SubtypeProcs(Ball)
-        procs.init = init_ball
-        register_entity_subtype(Ball, procs)
-    }
-    {
         procs: SubtypeProcs(Terrain)
         procs.init = terrain_init
         procs.destroy = terrain_destroy
         register_entity_subtype(Terrain, procs)
     }
+    {
+        procs: SubtypeProcs(StaticMesh)
+        procs.init = static_mesh_init
+        procs.destroy = static_mesh_destroy
+        register_entity_subtype(StaticMesh, procs)
+    }
 }
 
 entity_type_to_kind :: proc($T: typeid) -> Entity_Kind {
     return .Base when T == Entity else
-           .Player when T == Player else
-           .DDGIVolume when T == DDGIVolume else
+           .Ball when T == Ball else
            .PointLight when T == PointLight else
            .SoundSource when T == SoundSource else
-           .StaticMesh when T == StaticMesh else
+           .Player when T == Player else
+           .DDGIVolume when T == DDGIVolume else
            .ReflectionProbe when T == ReflectionProbe else
-           .Ball when T == Ball else
            .Terrain when T == Terrain else
+           .StaticMesh when T == StaticMesh else
            #panic("Unregistered entity type")
 }
 

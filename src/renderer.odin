@@ -21,7 +21,7 @@ FRAME_OVERLAP :: 2
 NUM_CASCADES: u32 : 4
 
 @(shader_shared)
-GPUEnvironment :: struct #max_field_align(16) {
+GPUEnvironment :: struct #max_field_align(8) {
 	point_lights: gfx.Slice(GPUPointLight),
 	env_map:      gfx.Image_Id `ImageCube`,
 	dfg:          gfx.Image_Id `Image2D`,
@@ -29,7 +29,7 @@ GPUEnvironment :: struct #max_field_align(16) {
 }
 
 @(shader_shared)
-GPUGlobalData :: struct #max_field_align(16) {
+GPUGlobalData :: struct #max_field_align(8) {
 	view_to_clip:             Mat4x4,
 	world_to_view:            Mat4x4,
 	clip_to_world:            Mat4x4,

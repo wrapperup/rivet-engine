@@ -8,7 +8,7 @@ import vk "vendor:vulkan"
 import "gfx"
 
 @(shader_shared)
-GPUDDGITracePush :: struct #max_field_align(16) {
+GPUDDGITracePush :: struct #max_field_align(8) {
 	volume:    gfx.Ptr(GPUDDGIVolume),
 	instances: gfx.Ptr(GPURenderInstance),
 	materials: gfx.Ptr(GPUMaterial),
@@ -18,7 +18,7 @@ GPUDDGITracePush :: struct #max_field_align(16) {
 }
 
 @(shader_shared)
-GPUDDGIUpdatePush :: struct #max_field_align(16) {
+GPUDDGIUpdatePush :: struct #max_field_align(8) {
 	volume:     gfx.Ptr(GPUDDGIVolume),
 	radiance:   gfx.Ptr(Vec4),
 	irradiance: gfx.Image_Id `RWImage2D`,
@@ -27,7 +27,7 @@ GPUDDGIUpdatePush :: struct #max_field_align(16) {
 }
 
 @(shader_shared)
-GPUDDGIRelocatePush :: struct #max_field_align(16) {
+GPUDDGIRelocatePush :: struct #max_field_align(8) {
 	volume:         gfx.Ptr(GPUDDGIVolume),
 	radiance:       gfx.Ptr(Vec4),
 	probe_data:     gfx.Image_Id `RWImage2D`,
@@ -36,13 +36,13 @@ GPUDDGIRelocatePush :: struct #max_field_align(16) {
 }
 
 @(shader_shared)
-GPUDDGIDebugAtlasPush :: struct #max_field_align(16) {
+GPUDDGIDebugAtlasPush :: struct #max_field_align(8) {
 	volume:    gfx.Ptr(GPUDDGIVolume),
 	out_image: gfx.Image_Id `RWImage2D`,
 }
 
 @(shader_shared)
-GPUDDGIProbePush :: struct #max_field_align(16) {
+GPUDDGIProbePush :: struct #max_field_align(8) {
 	global:        gfx.Ptr(GPUGlobalData),
 	volume:        gfx.Ptr(GPUDDGIVolume),
 	vertex_buffer: gfx.Ptr(Vertex),

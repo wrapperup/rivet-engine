@@ -15,7 +15,7 @@ GPUMaterial_Flag :: enum u32 {
 GPUMaterial_Flags :: bit_set[GPUMaterial_Flag;u32]
 
 @(shader_shared)
-GPUMaterial :: struct #max_field_align(16) {
+GPUMaterial :: struct #max_field_align(8) {
 	flags:                    GPUMaterial_Flags,
 	world_space_uv_scale:     f32,
 	base_color_id:            gfx.Image_Id `Image2D`,

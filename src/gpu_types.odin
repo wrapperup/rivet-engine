@@ -3,7 +3,7 @@ package game
 import "gfx"
 
 @(shader_shared)
-Vertex :: struct #max_field_align(16) {
+Vertex :: struct #max_field_align(8) {
 	position: Vec3,
 	uv_x:     f32,
 	normal:   Vec3,
@@ -13,7 +13,7 @@ Vertex :: struct #max_field_align(16) {
 }
 
 @(shader_shared)
-SkeletonVertexAttribute :: struct #max_field_align(16) {
+SkeletonVertexAttribute :: struct #max_field_align(8) {
 	joints:  [4]u8,
 	weights: [4]f32,
 }

@@ -6,7 +6,7 @@ import vk "vendor:vulkan"
 import "gfx"
 
 @(shader_shared)
-GPUDfgGeneratePassPC :: struct #max_field_align(16) {
+GPUDfgGeneratePassPC :: struct #max_field_align(8) {
 	sample_count: u32,
 	dfg_image:    gfx.Image_Id `RWImage2D<float2>`,
 	multiscatter: bool,

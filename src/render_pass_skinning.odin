@@ -5,7 +5,7 @@ import "core:math"
 import "gfx"
 
 @(shader_shared)
-GPUSkinningPushConstants :: struct #max_field_align(16) {
+GPUSkinningPushConstants :: struct #max_field_align(8) {
 	input_vertices:  gfx.Slice(Vertex),
 	output_vertices: gfx.Slice(Vertex),
 	joint_matrices:  gfx.Slice(Mat4x4),

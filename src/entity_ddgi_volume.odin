@@ -18,7 +18,7 @@ DDGI_DEPTH_TILE :: DDGI_PROBE_DEPTH_TEXELS + 2 // 16
 
 // Atlas layout: tiles packed as (x + z*nx) across, y down. So tiles_x = nx*nz, tiles_y = ny.
 @(shader_shared)
-GPUDDGIVolume :: struct #max_field_align(16) {
+GPUDDGIVolume :: struct #max_field_align(8) {
 	grid_origin:    Vec3, // world-space corner (probe 0)
 	rays_per_probe: u32,
 	probe_spacing:  Vec3, // world units between probes

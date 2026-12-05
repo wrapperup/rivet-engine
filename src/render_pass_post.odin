@@ -7,7 +7,7 @@ import vk "vendor:vulkan"
 import "gfx"
 
 @(shader_shared)
-GPUPostProcessingPushConstants :: struct #max_field_align(16) {
+GPUPostProcessingPushConstants :: struct #max_field_align(8) {
 	resolved_image:  gfx.Image_Id `RWImage2D`,
 	tony_mc_mapface: gfx.Image_Id `Image3D<Vec3>`,
 	sampler:         gfx.Sampler_Id `Sampler`,

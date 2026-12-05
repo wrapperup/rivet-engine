@@ -7,7 +7,7 @@ import vk "vendor:vulkan"
 import "gfx"
 
 @(shader_shared)
-GPUReflectionCapturePush :: struct #max_field_align(16) {
+GPUReflectionCapturePush :: struct #max_field_align(8) {
 	global:    gfx.Ptr(GPUGlobalData),
 	instances: gfx.Ptr(GPURenderInstance),
 	materials: gfx.Ptr(GPUMaterial),
@@ -19,7 +19,7 @@ GPUReflectionCapturePush :: struct #max_field_align(16) {
 }
 
 @(shader_shared)
-GPUReflectionProbeDebugPush :: struct #max_field_align(16) {
+GPUReflectionProbeDebugPush :: struct #max_field_align(8) {
 	global:        gfx.Ptr(GPUGlobalData),
 	probe:         gfx.Ptr(GPUReflectionProbe),
 	vertex_buffer: gfx.Ptr(Vertex),
@@ -27,7 +27,7 @@ GPUReflectionProbeDebugPush :: struct #max_field_align(16) {
 }
 
 @(shader_shared)
-GPUReflectionPrefilterPush :: struct #max_field_align(16) {
+GPUReflectionPrefilterPush :: struct #max_field_align(8) {
 	src_cube:     gfx.Image_Id `ImageCube`,
 	sampler:      gfx.Sampler_Id `Sampler`,
 	out_mip:      gfx.Image_Id `RWImage2DArray`,
