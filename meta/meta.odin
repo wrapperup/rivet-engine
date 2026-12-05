@@ -335,11 +335,11 @@ generate_shader_bindings :: proc(files: []^ast.File) {
 									}
 
 									max_field_align, ok := strconv.parse_int(text)
-									if max_field_align > 16 || !ok {
-										report_error("Struct must have a max field align of 16.", expr, file)
+									if max_field_align > 8 || !ok {
+										report_error("Struct must have a max field align of 8.", expr, file)
 									}
 								} else {
-									report_error("Struct must have a max field align of 16.", expr, file, "Add #max_field_align(16)")
+									report_error("Struct must have a max field align of 8.", expr, file, "Add #max_field_align(8)")
 								}
 
 								if len(expr.fields.list) > 0 {
