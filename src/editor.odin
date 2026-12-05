@@ -488,8 +488,8 @@ when EDITOR {
 		im.PushIDPtr(base)
 		defer im.PopID()
 
-		#partial switch &v in type_info.variant {
-		case runtime.Type_Info_Integer, runtime.Type_Info_Float:
+		#partial switch v in type_info.variant {
+		case ^runtime.Type_Info_Integer, ^runtime.Type_Info_Float:
 			if !reflect.is_endian_platform(type_info) {
 				return false
 			}
@@ -497,7 +497,7 @@ when EDITOR {
 			data_type: im.DataType
 			speed: f32 = 1.0
 
-			integer_info, is_integer := type_info.variant.(runtime.Type_Info_Integer)
+			integer_info, is_integer := type_info.variant.(^runtime.Type_Info_Integer)
 
 			if is_integer {
 				switch type_info.size {
@@ -526,7 +526,7 @@ when EDITOR {
 
 			im.DragScalar("##value", data_type, base, speed)
 
-		case runtime.Type_Info_Boolean:
+		case ^runtime.Type_Info_Boolean:
 			edit_value, ok := reflect.as_bool(value)
 			assert(ok)
 			if im.Checkbox("##value", &edit_value) {
@@ -536,7 +536,7 @@ when EDITOR {
 				}
 			}
 
-		case runtime.Type_Info_Enum:
+		case ^runtime.Type_Info_Enum:
 			if len(v.names) == 0 {
 				return false
 			}
@@ -544,7 +544,7 @@ when EDITOR {
 			enum_info := v.base
 
 			for {
-				named, ok := enum_info.variant.(runtime.Type_Info_Named)
+				named, ok := enum_info.variant.(^runtime.Type_Info_Named)
 				if !ok {
 					break
 				}
@@ -597,7 +597,7 @@ when EDITOR {
 				im.EndCombo()
 			}
 
-		case runtime.Type_Info_Array:
+		case ^runtime.Type_Info_Array:
 			if v.count == 0 {
 				return false
 			}
@@ -624,7 +624,7 @@ when EDITOR {
 				}
 			}
 
-		case runtime.Type_Info_Dynamic_Array:
+		case ^runtime.Type_Info_Dynamic_Array:
 			array := cast(^runtime.Raw_Dynamic_Array)base
 
 			for i in 0 ..< array.len {
@@ -633,13 +633,12 @@ when EDITOR {
 				inspector_label(fmt.tprint(i))
 			}
 
-		case runtime.Type_Info_Struct:
+		case ^runtime.Type_Info_Struct:
 			zipped := soa_zip(
 				name = v.names[:v.field_count],
 				type = v.types[:v.field_count],
 				tag = ([^]reflect.Struct_Tag)(v.tags)[:v.field_count],
 				offset = v.offsets[:v.field_count],
-				is_using = v.usings[:v.field_count],
 			)
 
 			for field in zipped {
@@ -654,7 +653,7 @@ when EDITOR {
 				field_info := field.type
 
 				for {
-					named, ok := field_info.variant.(runtime.Type_Info_Named)
+					named, ok := field_info.variant.(^runtime.Type_Info_Named)
 					if !ok {
 						break
 					}
@@ -669,7 +668,7 @@ when EDITOR {
 				}
 
 
-				if array_info, is_array := field_info.variant.(runtime.Type_Info_Dynamic_Array); is_array {
+				if array_info, is_array := field_info.variant.(^runtime.Type_Info_Dynamic_Array); is_array {
 					array := (^runtime.Raw_Dynamic_Array)(field_base)
 					im.PushIDPtr(field_base)
 
@@ -717,7 +716,7 @@ when EDITOR {
 						im.TreePop()
 					}
 					im.PopID()
-				} else if _, is_bit_set := field_info.variant.(runtime.Type_Info_Bit_Set); is_bit_set {
+				} else if _, is_bit_set := field_info.variant.(^runtime.Type_Info_Bit_Set); is_bit_set {
 					im.PushIDPtr(field_base)
 					if im.TreeNodeEx(
 						strings.clone_to_cstring(label, context.temp_allocator),
@@ -739,7 +738,7 @@ when EDITOR {
 
 			return false
 
-		case runtime.Type_Info_Bit_Set:
+		case ^runtime.Type_Info_Bit_Set:
 			bytes := ([^]u8)(base)[:type_info.size]
 			big_endian := reflect.bit_set_is_big_endian(value)
 			im.BeginGroup()
@@ -765,7 +764,7 @@ when EDITOR {
 			}
 
 			elem_info := runtime.type_info_base(v.elem)
-			if enum_info, is_enum := elem_info.variant.(runtime.Type_Info_Enum); is_enum {
+			if enum_info, is_enum := elem_info.variant.(^runtime.Type_Info_Enum); is_enum {
 				for name, i in enum_info.names {
 					im.PushIDInt(i32(i))
 					_draw_bit(
@@ -782,10 +781,10 @@ when EDITOR {
 				}
 			}
 
-		case runtime.Type_Info_Named:
+		case ^runtime.Type_Info_Named:
 			return inspector_draw_any({base, v.base.id})
 
-		case runtime.Type_Info_Pointer:
+		case ^runtime.Type_Info_Pointer:
 			if v.elem == nil {
 				return false
 			}

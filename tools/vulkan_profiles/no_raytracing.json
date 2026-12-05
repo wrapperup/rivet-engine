@@ -1,0 +1,38 @@
+{
+    "$schema": "https://schema.khronos.org/vulkan/profiles-0.8-latest.json#",
+    "capabilities": {
+        "no_raytracing": {
+            "features": {
+                "VkPhysicalDeviceAccelerationStructureFeaturesKHR": {
+                    "accelerationStructure": false,
+                    "accelerationStructureCaptureReplay": false,
+                    "accelerationStructureIndirectBuild": false,
+                    "accelerationStructureHostCommands": false,
+                    "descriptorBindingAccelerationStructureUpdateAfterBind": false
+                },
+                "VkPhysicalDeviceRayQueryFeaturesKHR": {
+                    "rayQuery": false
+                },
+                "VkPhysicalDeviceRayTracingPipelineFeaturesKHR": {
+                    "rayTracingPipeline": false,
+                    "rayTracingPipelineShaderGroupHandleCaptureReplay": false,
+                    "rayTracingPipelineShaderGroupHandleCaptureReplayMixed": false,
+                    "rayTracingPipelineTraceRaysIndirect": false,
+                    "rayTraversalPrimitiveCulling": false
+                }
+            }
+        }
+    },
+    "profiles": {
+        "VP_LOCAL_no_raytracing": {
+            "version": 1,
+            "api-version": "1.3.0",
+            "label": "No ray tracing",
+            "description": "The real device with acceleration structures, ray query and RT pipelines reported as unsupported. Use with 'Simulate capabilities: Features' and 'Default feature values: Device'.",
+            "history": [
+                { "revision": 1, "date": "2026-11-08", "author": "wrapperup", "comment": "Initial version" }
+            ],
+            "capabilities": [ "no_raytracing" ]
+        }
+    }
+}
